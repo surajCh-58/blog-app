@@ -1,0 +1,22 @@
+<html>
+    <head>
+        <title>
+            {%if self.instance.slug%}update{%else%}Create{%endif%}
+        </title>
+    </head>
+    <body>
+        <form method="POST">
+            {%csrf_token%}
+            {% if messages %}
+            {% for message in messages%}
+            {{message}}
+            {%endfor%}
+            {%endif%}
+            {%for field in form %}
+            <label>{{field.label}}</label>
+            {{field}}
+            {%endfor%}
+            <button type="submit">{%if self.instance.slug%}update{%else%}Create{%endif%}</button>
+        </form>
+    </body>
+    </html>

@@ -41,7 +41,8 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
-    'Profile'
+    'Profile',
+    'Blog_app'
 ]
 
 MIDDLEWARE = [
@@ -115,11 +116,16 @@ USE_I18N = True
 
 USE_TZ = True
 
-
+JAZZMIN_SETTINGS = {
+    "custom_css": "css/admin_custom.css",
+}
 # Static files (CSS, JavaScript, Images)
 # https://docs.djangoproject.com/en/6.0/howto/static-files/
 
 STATIC_URL = 'static/'
+STATICFILES_DIRS = [
+    BASE_DIR / "static",
+]
 LOGIN_URL= '/login'
 MEDIA_ROOT= BASE_DIR / "media"
 MEDIA_URL="/media/"

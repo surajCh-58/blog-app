@@ -3,7 +3,8 @@
         <title>{% if self.instance.pk %}update{%else%}create{%endif%}</title>
     </head>
     <body>
-        <form method="POST">
+        <form method="POST" enctype="multipart/form-data">
+            <a href={%url "Blog_app:dashboard" %}><h1><-Back to Dashboard</h1></a>
             {%csrf_token%}
             {%if messages%}
             {%for message in messages%}
@@ -18,8 +19,7 @@
             <label>{{field.label}}</label>
             {{field}}
             {%endfor%}
-            <button type="submit">{% if self.instance.pk%}update{%else%}create{%endif%}</button>
-           
+            <button type="submit">{% if u_f.instance.pk %}update{%else%}create{%endif%}</button>
         </form>
     </button>
     </html>

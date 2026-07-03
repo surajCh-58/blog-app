@@ -1,0 +1,34 @@
+<html>
+    <head>
+        <title>Dashboard</title>
+    </head>
+    <body>
+            {%if request.user.is_authenticated%}
+            <a href={% url "Profile:update" user.id %}>update profile</a>
+            <a href={%url "Profile:logout" %}>logout</a>
+            {%endif%}
+            <a href={%url "Blog_app:addblog" %}>Add+</a>
+        <table>
+            <tr>
+                <th>Title</th>
+                <th>Categories</th>
+                <th>Content</th>
+                <th>Image</th>
+                <th>Action</th>
+            </tr>
+            {% for blog in blogs %}
+            <tr>
+                <td>{{blog.title}}</td>
+                <td>{{blog.category}}</td>
+                <td>{{blog.content}}</td>
+                <td>{{blog.blog_img}}</td>
+                <td>
+                    <a href={% url "Blog_app:editblog" blog.slug %}>Edit</a>
+                    <a href={% url "Blog_app:deleteblog" blog.slug %}>Delete</a>
+                    <a href={% url "Blog_app:blogdetail" blog.slug %}>View</a>
+                </td>
+            </tr>
+            {%endfor%}
+        </table>
+    </body>
+    </html>

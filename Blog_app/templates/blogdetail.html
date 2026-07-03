@@ -1,0 +1,30 @@
+<html>
+    <head>
+        <title>
+            {{blog.title}}
+        </title>
+    </head>
+    <body>
+        <div>
+            {{blog.title}}
+            {{blog.authors}}
+            {{blog.date}}
+            {{blog.category}}
+            {{blog.content}}
+        </div>
+        <div>
+            {% for comment in comment %}
+            {{comment.name}}
+            {{comment.title}}
+            {{comment.content}}
+            {% empty %}
+            <p>No comments yet.</p>
+            {% endfor %}
+            <form method="POST" action="{% url 'Blog_app:addcomment' blog.slug %}">
+            {%csrf_token%}
+            {{ comment_form.as_p }}
+            <button type="submit">submit</button>
+            </form>
+        </div>
+    </body>
+    </html>

@@ -5,7 +5,6 @@ from django.db import transaction
 from django.contrib import messages
 from django.contrib.auth import login , logout
 from django.contrib.auth.forms import AuthenticationForm
-from django.contrib.auth.decorators import login_required
 # Create your views here.
 @transaction.atomic
 def RegisterView(request,pk=None):
@@ -13,9 +12,9 @@ def RegisterView(request,pk=None):
     profile_instance=get_object_or_404(Profile,user=user_instance) if user_instance else None
     if request.method=="POST":
         if pk:
-            user_form=UpdateForm(request,instance=user_instance)
+            user_form=UpdateForm(request.POST,instance=user_instance)
         else:
-            user_form=UserRegistrationForm()
+            user_form=UserRegistrationForm(request.POST)
         profile_form=ProfileRegistrationForm(request.POST,request.FILES,instance=profile_instance)
 
         if user_form.is_valid() and profile_form.is_valid():
@@ -28,7 +27,7 @@ def RegisterView(request,pk=None):
             else:
                 messages.success(request,"Account has been created")
                 login(request,user)
-                return redirect("Profile:dashboard")
+                return redirect("Blog_app:allblogs")
 
     else:
         if pk:
@@ -38,7 +37,8 @@ def RegisterView(request,pk=None):
         profile_form=ProfileRegistrationForm(instance=profile_instance)
     context={
         'u_f':user_form,
-        'p_f':profile_form
+        'p_f':profile_form,
+        'instance':user_instance
     }
     return render(request,"register.html",context)
 
@@ -48,8 +48,8 @@ def LoginView(request):
         if form.is_valid():
             user=form.get_user()
             login(request,user)
-            messages.sucess(request,f"welcome back {user.username}")
-            return redirect("Profile:dashboard")
+            messages.success(request,f"welcome back {user.username}")
+            return redirect("Blog_app:allblogs")
         else:
             messages.error(request,"Invalid username and password")
     else:
@@ -59,7 +59,4 @@ def LoginView(request):
 def LogoutView(request):
     logout(request)
     messages.success(request,"You've been sign out")
-    return redirect("Profile:login")
-@login_required
-def DashboardView(request):
-    return render(request,"dashboard.html")
+    return redirect("Blog_app:allblogs")

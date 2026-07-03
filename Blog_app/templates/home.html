@@ -1,0 +1,27 @@
+<html>
+    <head>
+        <title>Home</title>
+    </head>
+    <body>
+        <div>
+            {% if request.user.is_authenticated %}
+    {% if not request.user.is_superuser %}
+        <a href="{% url 'Profile:update' user.id %}">Update Profile</a>
+    {% endif %}
+    <a href="{% url 'Profile:logout' %}">Logout</a>
+{% else %}
+    <a href="{% url 'Profile:login' %}">Login</a>
+    <a href="{% url 'Profile:register' %}">Register</a>
+{% endif %}
+            {% for field in post %}
+            <div>
+            {{field.title}}
+            {{field.blog_img}}
+            {{field.authors}}
+            {{field.date}}
+            {{field.content}}
+            </div>
+            {%endfor%}
+        </div>
+    </body>
+    </html>

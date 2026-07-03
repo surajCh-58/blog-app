@@ -33,7 +33,7 @@ class UpdateForm(forms.ModelForm):
         if username:
             qs_username=User.objects.filter(username=username)
             if self.instance.pk:
-                qs_username=username.exclude(pk=self.instance.pk)
+                qs_username=qs_username.exclude(pk=self.instance.pk)
             if qs_username.exists():
                 self.add_error('username',"username already taken")
         if email:
