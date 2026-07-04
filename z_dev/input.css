@@ -1,0 +1,14 @@
+@import "tailwindcss" source(none);
+@source "../**/*.html";
+@source "../**/*/main.js"; /* <--- ENSURE THIS LINE EXISTS
+/* 1. THEME DEFINITIONS 
+   This replaces the old tailwind.config.js extension */
+/* -----------------------------------------------------------
+   1. THEME DEFINITIONS 
+   Switched to "Midnight Cobalt" - Professional and Easy on Eyes
+----------------------------------------------------------- */
+@layer base {
+  body {
+    @apply antialiased;
+  }
+}

@@ -66,6 +66,6 @@ class ProfileRegistrationForm(forms.ModelForm):
 
     def __init__(self,*args,**kwargs):
         super().__init__(*args,**kwargs)
-        self.fields['gender'].choices=[('s','Select a Gender')]+Profile.gender_choices
+        self.fields['gender'].choices=Profile.gender_choices
         for field in self.fields.values():
             field.help_text=None

@@ -1,5 +1,6 @@
 from django import forms
 from . models import *
+from tinymce.widgets import TinyMCE
 
 class CommentForm(forms.ModelForm):
     class Meta:
@@ -34,20 +35,18 @@ class SeoForm(forms.ModelForm):
             field.widget.attrs.update({'class':common_class})
 
 class BlogForm(forms.ModelForm):
+
     class Meta:
-        model=Blog
-        fields=['title','blog_img','content','category']
-        
-        labels={
-            'title':'Enter Title',
+        model = Blog
+        fields = ['title', 'blog_img', 'content', 'category']
+        labels = {
+            'title': 'Enter Title',
         }
-        widgets={
-            'title':forms.TextInput(attrs={'placeholder':'Enter title'}),
-            'content':forms.Textarea(),
-            'category':forms.Select()
-        }
-    def __init__(self,*args,**kwargs):
-        super().__init__(*args,**kwargs)
-        common_class=""
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+
         for field in self.fields.values():
-            field.widget.attrs.update({'class':common_class})
+            field.widget.attrs.update({
+                'class': 'w-full px-4 py-2 rounded-lg bg-slate-900 border border-slate-700 text-slate-100 focus:ring-2 focus:ring-amber-400 outline-none transition'
+            })

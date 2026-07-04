@@ -8,7 +8,7 @@ class CategoryAdmin(admin.ModelAdmin):
     search_fields=('name',)
 @admin.register(Blog)
 class BlogAdmin(admin.ModelAdmin):
-    list_display=('title','authors','date','category','blog_img')
+    list_display=('title','blog_img','content','category')
 
     search_fields=('category',)
 

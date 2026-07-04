@@ -1,7 +1,7 @@
 from django.db import models
 from django.contrib.auth.models import User
 from autoslug import AutoSlugField
-
+from tinymce.models import HTMLField
 class Category(models.Model):
     name=models.CharField(max_length=55)
     slug=AutoSlugField(populate_from="name",unique=True,null=True,default=None)
@@ -14,7 +14,7 @@ class Blog(models.Model):
     category=models.ForeignKey(Category,on_delete=models.CASCADE,related_name='blogs')
     blog_img=models.ImageField(upload_to="blog_image",blank=True,null=True)
     title = models.CharField(max_length=255)
-    content = models.TextField()
+    content = HTMLField()
     date = models.DateField(auto_now_add=True)
     slug = AutoSlugField(populate_from="title",unique=True,null=True,default=None)
 

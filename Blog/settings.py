@@ -34,7 +34,7 @@ ALLOWED_HOSTS = []
 # Application definition
 
 INSTALLED_APPS = [
-    'jazzmin',
+    'unfold',
     'django.contrib.admin',
     'django.contrib.auth',
     'django.contrib.contenttypes',
@@ -42,7 +42,9 @@ INSTALLED_APPS = [
     'django.contrib.messages',
     'django.contrib.staticfiles',
     'Profile',
-    'Blog_app'
+    'Blog_app',
+    'tinymce',
+    'widget_tweaks',
 ]
 
 MIDDLEWARE = [
@@ -116,9 +118,7 @@ USE_I18N = True
 
 USE_TZ = True
 
-JAZZMIN_SETTINGS = {
-    "custom_css": "css/admin_custom.css",
-}
+
 # Static files (CSS, JavaScript, Images)
 # https://docs.djangoproject.com/en/6.0/howto/static-files/
 
@@ -126,6 +126,7 @@ STATIC_URL = 'static/'
 STATICFILES_DIRS = [
     BASE_DIR / "static",
 ]
-LOGIN_URL= '/login'
+LOGIN_URL = '/profile/login/'
+LOGIN_REDIRECT_URL = '/dashboard/'  # after login
 MEDIA_ROOT= BASE_DIR / "media"
 MEDIA_URL="/media/"

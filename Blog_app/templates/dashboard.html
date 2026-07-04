@@ -1,34 +1,139 @@
-<html>
-    <head>
-        <title>Dashboard</title>
-    </head>
-    <body>
-            {%if request.user.is_authenticated%}
-            <a href={% url "Profile:update" user.id %}>update profile</a>
-            <a href={%url "Profile:logout" %}>logout</a>
-            {%endif%}
-            <a href={%url "Blog_app:addblog" %}>Add+</a>
-        <table>
-            <tr>
-                <th>Title</th>
-                <th>Categories</th>
-                <th>Content</th>
-                <th>Image</th>
-                <th>Action</th>
-            </tr>
-            {% for blog in blogs %}
-            <tr>
-                <td>{{blog.title}}</td>
-                <td>{{blog.category}}</td>
-                <td>{{blog.content}}</td>
-                <td>{{blog.blog_img}}</td>
-                <td>
-                    <a href={% url "Blog_app:editblog" blog.slug %}>Edit</a>
-                    <a href={% url "Blog_app:deleteblog" blog.slug %}>Delete</a>
-                    <a href={% url "Blog_app:blogdetail" blog.slug %}>View</a>
-                </td>
-            </tr>
-            {%endfor%}
-        </table>
-    </body>
-    </html>
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard</title>
+
+    <link rel="stylesheet" href="{% static 'css/output.css' %}">
+</head>
+
+<body class="bg-slate-900 text-slate-100 min-h-screen font-sans">
+
+<!-- TOP BAR -->
+<div class="max-w-6xl mx-auto px-6 py-6 flex justify-between items-center">
+
+    <h1 class="text-2xl font-semibold text-white">Dashboard</h1>
+
+    <div class="flex gap-3">
+        {% if request.user.is_authenticated and not request.user.is_superuser %}
+    <a href="{% url 'Profile:update' user.id %}"
+       class="px-4 py-2 rounded-lg bg-slate-800 border border-slate-700 hover:border-amber-400 transition text-sm">
+        Update Profile
+    </a>
+
+        <a href="{% url 'Profile:logout' %}"
+           class="px-4 py-2 rounded-lg bg-red-500 hover:bg-red-400 text-white text-sm transition">
+            Logout
+        </a>
+
+        {% endif %}
+
+        <a href="{% url 'Blog_app:addblog' %}"
+           class="px-4 py-2 rounded-lg bg-amber-400 hover:bg-amber-300 text-slate-900 font-semibold text-sm transition">
+            + Add Blog
+        </a>
+
+    </div>
+</div>
+
+<!-- TABLE CONTAINER -->
+<div class="max-w-6xl mx-auto px-6 pb-10">
+
+    <div class="bg-slate-800 border border-slate-700 rounded-2xl shadow-xl overflow-hidden">
+
+        <!-- TABLE HEADER -->
+        <div class="p-4 border-b border-slate-700">
+            <h2 class="text-lg font-semibold text-amber-400">Your Blogs</h2>
+        </div>
+
+        <!-- TABLE -->
+        <div class="overflow-x-auto">
+
+            <table class="w-full text-sm text-left">
+
+                <thead class="bg-slate-900 text-slate-300 uppercase text-xs">
+                    <tr>
+                        <th class="px-4 py-3">Title</th>
+                        <th class="px-4 py-3">Category</th>
+                        <th class="px-4 py-3">Content</th>
+                        <th class="px-4 py-3">Image</th>
+                        <th class="px-4 py-3">Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for blog in blogs %}
+
+                    <tr class="border-b border-slate-700 hover:bg-slate-900 transition">
+
+                        <!-- TITLE -->
+                        <td class="px-4 py-3 font-medium text-white">
+                            {{ blog.title }}
+                        </td>
+
+                        <!-- CATEGORY -->
+                        <td class="px-4 py-3 text-slate-300">
+                            {{ blog.category }}
+                        </td>
+
+                        <!-- CONTENT -->
+                        <td class="px-4 py-3 text-slate-400">
+                            {{ blog.content|truncatechars:60 }}
+                        </td>
+
+                        <!-- IMAGE -->
+                        <td class="px-4 py-3">
+                            {% if blog.blog_img %}
+                                <img src="{{ blog.blog_img.url }}"
+                                     class="w-12 h-12 rounded-lg object-cover border border-slate-700">
+                            {% else %}
+                                <span class="text-slate-500 text-xs">No image</span>
+                            {% endif %}
+                        </td>
+
+                        <!-- ACTIONS -->
+                        <td class="px-4 py-3 flex gap-2">
+
+                            <a href="{% url 'Blog_app:editblog' blog.slug %}"
+                               class="px-3 py-1 rounded bg-slate-700 hover:bg-slate-600 text-xs">
+                                Edit
+                            </a>
+
+                            <a href="{% url 'Blog_app:deleteblog' blog.slug %}"
+                               class="px-3 py-1 rounded bg-red-500 hover:bg-red-400 text-xs">
+                                Delete
+                            </a>
+
+                            <a href="{% url 'Blog_app:blogdetail' blog.slug %}"
+                               class="px-3 py-1 rounded bg-amber-400 hover:bg-amber-300 text-slate-900 text-xs font-semibold">
+                                View
+                            </a>
+
+                        </td>
+
+                    </tr>
+
+                    {% empty %}
+                    <tr>
+                        <td colspan="5" class="px-4 py-6 text-center text-slate-400">
+                            No blogs found
+                        </td>
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

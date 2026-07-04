@@ -1,27 +1,106 @@
-<html>
-    <head>
-        <title>Home</title>
-    </head>
-    <body>
-        <div>
-            {% if request.user.is_authenticated %}
-    {% if not request.user.is_superuser %}
-        <a href="{% url 'Profile:update' user.id %}">Update Profile</a>
-    {% endif %}
-    <a href="{% url 'Profile:logout' %}">Logout</a>
-{% else %}
-    <a href="{% url 'Profile:login' %}">Login</a>
-    <a href="{% url 'Profile:register' %}">Register</a>
-{% endif %}
-            {% for field in post %}
-            <div>
-            {{field.title}}
-            {{field.blog_img}}
-            {{field.authors}}
-            {{field.date}}
-            {{field.content}}
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home</title>
+
+    <link rel="stylesheet" href="{% static 'css/output.css' %}">
+</head>
+
+<body class="bg-slate-900 text-slate-100 min-h-screen font-sans">
+
+<!-- NAVBAR -->
+<div class="max-w-6xl mx-auto px-6 py-6 flex justify-between items-center">
+
+    <h1 class="text-2xl font-semibold text-white">Blog Home</h1>
+
+    <div class="flex gap-3">
+
+        {% if request.user.is_authenticated %}
+
+            {% if not request.user.is_superuser %}
+                <a href="{% url 'Profile:update' user.id %}"
+                   class="px-4 py-2 rounded-lg bg-slate-800 border border-slate-700 hover:border-amber-400 text-sm transition">
+                    Update Profile
+                </a>
+            {% endif %}
+
+            <a href="{% url 'Profile:logout' %}"
+               class="px-4 py-2 rounded-lg bg-red-500 hover:bg-red-400 text-white text-sm transition">
+                Logout
+            </a>
+
+        {% else %}
+
+            <a href="{% url 'Profile:login' %}"
+               class="px-4 py-2 rounded-lg bg-slate-800 border border-slate-700 hover:border-amber-400 text-sm transition">
+                Login
+            </a>
+
+            <a href="{% url 'Profile:register' %}"
+               class="px-4 py-2 rounded-lg bg-amber-400 hover:bg-amber-300 text-slate-900 text-sm font-semibold transition">
+                Register
+            </a>
+
+        {% endif %}
+
+    </div>
+</div>
+
+<!-- BLOG GRID -->
+<div class="max-w-6xl mx-auto px-6 pb-10">
+
+    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+        {% for field in post %}
+
+        <!-- BLOG CARD (CLICKABLE) -->
+        <a href="{% url 'Blog_app:blogdetail' field.slug %}"
+           class="block bg-slate-800 border border-slate-700 rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl hover:scale-[1.02] transition duration-300">
+
+            <!-- IMAGE -->
+            {% if field.blog_img %}
+                <img src="{{ field.blog_img.url }}"
+                     class="w-full h-44 object-cover">
+            {% else %}
+                <div class="w-full h-44 bg-slate-900 flex items-center justify-center text-slate-500">
+                    No Image
+                </div>
+            {% endif %}
+
+            <!-- CONTENT -->
+            <div class="p-5 space-y-3">
+
+                <h2 class="text-lg font-semibold text-white hover:text-amber-400 transition">
+                    {{ field.title }}
+                </h2>
+
+                <div class="text-xs text-slate-400 flex gap-3 flex-wrap">
+                    <span>✍️ {{ field.authors }}</span>
+                    <span>📅 {{ field.date }}</span>
+                </div>
+
+                <p class="text-sm text-slate-300">
+                    {{ field.content|truncatechars:100 }}
+                </p>
+
             </div>
-            {%endfor%}
+
+        </a>
+
+        {% empty %}
+
+        <div class="col-span-full text-center text-slate-400">
+            No blogs found
         </div>
-    </body>
-    </html>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+</body>
+</html>
